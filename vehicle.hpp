@@ -13,4 +13,4 @@ struct Vehicle {
   SDL_Color color;
 };
 
-void move_vehicle(Vec2& pos, const Vec2& vel); 
+void move_vehicle(Vec2& pos, const Vec2& vel, float dt); 

@@ -1,5 +1,10 @@
+//Standard
+#include <vector>
+
+//SDL
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
+#include <SDL3/SDL_timer.h>
 
 //Traffic sim
 #include "vehicle.hpp"
@@ -8,13 +13,25 @@
 const int WIDTH = 800;
 const int HEIGHT = 600;
 
-int main() {
-  Vehicle vehicle {
-    {200.f, 300.f},
-    {0, 1},
-    0,
-    {255, 0, 255, 255}
+int main(int argc, char* argv[]) {
+  std::vector<Vehicle> vehicles;
+
+  Vehicle v1 = {
+    .pos = {200, 100},
+    .vel = {200, 0},
+    .axis = 1,
+    .color = {255, 255, 0, 255}
   };
+
+  Vehicle v2 = {
+    .pos = {300, 300},
+    .vel = {0, 100},
+    .axis = 0,
+    .color = {128, 100, 240, 255}
+  };
+
+  vehicles.push_back(v1);
+  vehicles.push_back(v2);
   
   if (!SDL_Init(SDL_INIT_VIDEO)) { return 1; }
   
@@ -38,11 +55,23 @@ int main() {
     return 1;
   }
 
+  //if every thing works
+  SDL_SetRenderVSync(renderer, 1);
+
   //setting up main loop
   bool running = true;
   SDL_Event event;
 
+  Uint64 last_ticks = SDL_GetTicks();
+
   while (running) {
+    //getting delta time
+    Uint64 now = SDL_GetTicks();
+
+    float dt = (now - last_ticks) / 1'000.0f;
+    last_ticks = now;
+
+    //Events loop
     while (SDL_PollEvent(&event)) {
       if (event.type == SDL_EVENT_QUIT) {
         running = false;
@@ -62,9 +91,14 @@ int main() {
     SDL_RenderClear(renderer);
 
     //update
-    move_vehicle(vehicle.pos, vehicle.vel);
+    for (Vehicle& vehicle : vehicles) {
+      move_vehicle(vehicle.pos, vehicle.vel, dt);
+    }
+
     //render
-    draw_vehicle(renderer, vehicle);
+    for (const Vehicle& vehicle : vehicles) {
+      draw_vehicle(renderer, vehicle);
+    }
 
     SDL_RenderPresent(renderer);
   }
