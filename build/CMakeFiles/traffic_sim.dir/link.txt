@@ -1,0 +1,1 @@
+/data/data/com.termux/files/usr/bin/c++ -O2 -g -DNDEBUG -Xlinker --dependency-file=CMakeFiles/traffic_sim.dir/link.d CMakeFiles/traffic_sim.dir/main.cpp.o CMakeFiles/traffic_sim.dir/renderer.cpp.o CMakeFiles/traffic_sim.dir/vehicle.cpp.o -o traffic_sim  /data/data/com.termux/files/usr/lib/libSDL3.so.0.4.22

@@ -1,0 +1,4 @@
+/data/data/com.termux/files/home/Projects/c++/Traffic_Simulator/build/CMakeFiles/traffic_sim.dir
+/data/data/com.termux/files/home/Projects/c++/Traffic_Simulator/build/CMakeFiles/run.dir
+/data/data/com.termux/files/home/Projects/c++/Traffic_Simulator/build/CMakeFiles/edit_cache.dir
+/data/data/com.termux/files/home/Projects/c++/Traffic_Simulator/build/CMakeFiles/rebuild_cache.dir
