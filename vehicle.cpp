@@ -14,15 +14,28 @@ void move_vehicle(
 
 void stop_vehicle(
   Vec2& vel,
+  const Vec2& pos,
   const std::optional<Vec2>& point
 ) {
-  
+  if (point) {
+    Vec2 distance = {
+      .x = point->x - pos.x,
+      .y = point->y - pos.y
+    };
+    
+    float decceleration_x = (vel.x * vel.x) / distance.x; 
+    float decceleration_y = (vel.y * vel.y) / distance.y;
+
+    vel = {
+      .x = std::max(0.0f, vel.x - decceleration_x),
+      .y = std::max(0.0f, vel.y - decceleration_y)
+    };
+  }
 }
 
 std::optional<Vec2> stopping_point(
   const Vehicle& vehicle,
   const std::vector<Vehicle>& vehicles
 ) {
-  // return the point where the vehicle is, so then in stop vehicle, we can evaluate why we are stopping
-  // if it is because a red light, or if its because there is a stoped vehicle in front of it.
+  return Vec2{0, 0};
 }

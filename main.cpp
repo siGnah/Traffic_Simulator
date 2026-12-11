@@ -8,7 +8,7 @@
 
 //Traffic sim
 #include "entity.hpp"
-#include "vehicle.hpp"
+#include "updater.hpp"
 #include "renderer.hpp"
 
 const int WIDTH = 800;
@@ -18,8 +18,8 @@ int main(int argc, char* argv[]) {
   std::vector<Entity> entities;
 
   Vehicle v1 = {
-    .pos = {200, 100},
-    .vel = {200, 0},
+    .pos = {200, 200},
+    .vel = {100, 0},
     .axis = 1,
     .color = {255, 255, 0, 255}
   };
@@ -31,9 +31,9 @@ int main(int argc, char* argv[]) {
     .color = {128, 100, 240, 255}
   };
 
-  vehicles.push_back(v1);
-  vehicles.push_back(v2);
-  
+  entities.push_back(v1);
+  entities.push_back(v2);
+
   if (!SDL_Init(SDL_INIT_VIDEO)) { return 1; }
   
   SDL_Window* window = SDL_CreateWindow(
@@ -92,14 +92,10 @@ int main(int argc, char* argv[]) {
     SDL_RenderClear(renderer);
 
     //update
-    for (Vehicle& vehicle : vehicles) {
-      move_vehicle(vehicle.pos, vehicle.vel, dt);
-    }
+    update_entities(entities, dt);
 
     //render
-    for (const Vehicle& vehicle : vehicles) {
-      draw_vehicle(renderer, vehicle);
-    }
+    draw_entities(entities, renderer);
 
     SDL_RenderPresent(renderer);
   }

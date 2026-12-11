@@ -17,8 +17,6 @@ struct Vehicle {
   SDL_Color color;
 };
 
-void update();
-
 void move_vehicle(
   Vec2& pos,
   const Vec2& vel,
@@ -27,10 +25,12 @@ void move_vehicle(
 
 void stop_vehicle(
   Vec2& vel,
+  const Vec2& pos,
   const std::optional<Vec2>& point
 );
 
+template<typename T>
 std::optional<Vec2> stopping_point(
   const Vec2& pos,
-  const std::vector<Vehicle>& vehicles
+  const std::vector<T>& vehicles
 );

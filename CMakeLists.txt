@@ -8,6 +8,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_executable(traffic_sim
   main.cpp
+  updater.cpp
   renderer.cpp
   vehicle.cpp
 )

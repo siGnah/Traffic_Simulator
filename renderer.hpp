@@ -1,5 +1,12 @@
 #pragma once
 #include <SDL3/SDL.h>
-#include "vehicle.hpp"
+#include "entity.hpp"
 
-void draw_vehicle(SDL_Renderer* renderer, const Vehicle& vehicle);
+//draw_entities
+void draw_entities(
+  const std::vector<Entity>& entities,
+  SDL_Renderer* renderer
+);
+
+//draw vehicle
+void draw(SDL_Renderer* renderer, const Vehicle& vehicle);

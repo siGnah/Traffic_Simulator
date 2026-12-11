@@ -1,6 +1,18 @@
 #include "renderer.hpp"
 
-void draw_vehicle(SDL_Renderer *renderer, const Vehicle& vehicle) {
+void draw_entities(
+  const std::vector<Entity>& entities,
+  SDL_Renderer* renderer
+) {
+  for (auto& entity: entities) {
+    std::visit([&] (auto& e) {
+      draw(renderer, e);
+    }, entity);
+  }
+}
+
+//draw_vehicle
+void draw(SDL_Renderer *renderer, const Vehicle& vehicle) {
   //pass
   SDL_FRect rect;
 
