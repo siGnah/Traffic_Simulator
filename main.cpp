@@ -1,4 +1,5 @@
 //Standard
+#include <iostream>
 #include <vector>
 
 //SDL
@@ -93,6 +94,9 @@ int main(int argc, char* argv[]) {
 
     //update
     update_entities(entities, dt);
+    if (v1.vel.x == 0) {
+      std::cout << v1.pos.x << '\n';
+    }
 
     //render
     draw_entities(entities, renderer);

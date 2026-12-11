@@ -15,7 +15,8 @@ void move_vehicle(
 void stop_vehicle(
   Vec2& vel,
   const Vec2& pos,
-  const std::optional<Vec2>& point
+  const std::optional<Vec2>& point,
+  float dt
 ) {
   if (point) {
     Vec2 distance = {
@@ -23,12 +24,12 @@ void stop_vehicle(
       .y = point->y - pos.y
     };
     
-    float decceleration_x = (vel.x * vel.x) / distance.x; 
-    float decceleration_y = (vel.y * vel.y) / distance.y;
+    float decceleration_x = (vel.x * vel.x) / (2 * distance.x); 
+    float decceleration_y = (vel.y * vel.y) / (2 *distance.y);
 
     vel = {
-      .x = std::max(0.0f, vel.x - decceleration_x),
-      .y = std::max(0.0f, vel.y - decceleration_y)
+      .x = std::max(0.0f, vel.x - decceleration_x * dt),
+      .y = std::max(0.0f, vel.y - decceleration_y * dt)
     };
   }
 }

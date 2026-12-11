@@ -26,7 +26,8 @@ void move_vehicle(
 void stop_vehicle(
   Vec2& vel,
   const Vec2& pos,
-  const std::optional<Vec2>& point
+  const std::optional<Vec2>& point,
+  float dt
 );
 
 template<typename T>

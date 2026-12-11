@@ -1,4 +1,5 @@
 #include <variant>
+#include <iostream>
 
 #include "updater.hpp"
 
@@ -23,17 +24,20 @@ void update(
   const std::vector<Entity>& entities,
   float dt
 ) {
-  move_vehicle(vehicle.pos, vehicle.vel, dt);
-  //auto point = stopping_point(vehicle.pos, entities);
-  //
+
   std::optional<Vec2> point;
 
   point = Vec2{.x = 600, .y = 200};
 
   Vec2 pos = {.x = 400, .y= 200};
 
-  if (vehicle.pos.x >= 400)
-    stop_vehicle(vehicle.vel, pos, point); 
+  if (vehicle.pos.x >= 400){
+    stop_vehicle(vehicle.vel, vehicle.pos, point, dt);
+  }
+  move_vehicle(vehicle.pos, vehicle.vel, dt);
+  //auto point = stopping_point(vehicle.pos, entities);
+  //
+
 }
 
 
