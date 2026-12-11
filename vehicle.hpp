@@ -1,5 +1,8 @@
 #pragma once
+
 #include <SDL3/SDL_pixels.h>
+#include <optional>
+#include <vector>
 
 struct Vec2 {
  float x;
@@ -9,8 +12,25 @@ struct Vec2 {
 struct Vehicle {
   Vec2 pos;
   Vec2 vel;
+  bool moving;
   int axis;
   SDL_Color color;
 };
 
-void move_vehicle(Vec2& pos, const Vec2& vel, float dt); 
+void update();
+
+void move_vehicle(
+  Vec2& pos,
+  const Vec2& vel,
+  float dt
+); 
+
+void stop_vehicle(
+  Vec2& vel,
+  const std::optional<Vec2>& point
+);
+
+std::optional<Vec2> stopping_point(
+  const Vec2& pos,
+  const std::vector<Vehicle>& vehicles
+);

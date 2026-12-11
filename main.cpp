@@ -7,6 +7,7 @@
 #include <SDL3/SDL_timer.h>
 
 //Traffic sim
+#include "entity.hpp"
 #include "vehicle.hpp"
 #include "renderer.hpp"
 
@@ -14,7 +15,7 @@ const int WIDTH = 800;
 const int HEIGHT = 600;
 
 int main(int argc, char* argv[]) {
-  std::vector<Vehicle> vehicles;
+  std::vector<Entity> entities;
 
   Vehicle v1 = {
     .pos = {200, 100},
